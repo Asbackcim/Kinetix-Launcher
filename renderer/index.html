@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kinetix — AsbackDEV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Custom Frameless Titlebar -->
+  <header class="titlebar">
+    <div class="titlebar-left">
+      <div class="brand-mark" aria-hidden="true">
+        <img src="../assets/logo.png" alt="Kinetix" class="brand-logo-img" />
+      </div>
+      <span class="brand-name">KINETIX</span>
+      <span class="brand-badge">AsbackDEV</span>
+    </div>
+
+    <div class="titlebar-center">
+      <div class="search-box">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input id="searchInput" type="text" placeholder="Oyun veya uygulama ara..." autocomplete="off" />
+        <kbd class="kbd-hint">Ctrl K</kbd>
+      </div>
+    </div>
+
+    <div class="titlebar-controls">
+      <button id="btnAiPanel" class="ai-pill-btn" title="Kinetix AI Asistan (AsbackDEV)">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/>
+        </svg>
+        <span>AI Asistan</span>
+      </button>
+      <button id="btnSystemPanel" class="sys-pill-btn" title="Sistem & Cihaz Kontrol Merkezi">
+        <span class="sys-dot"></span>
+        <span id="topCpuBadge" class="mono">CPU --%</span>
+        <span class="sys-sep">·</span>
+        <span id="topBatBadge" class="mono">Cihazlar</span>
+      </button>
+      <button id="btnSettings" class="icon-btn" title="Ayarlar & Arka Plan Videosu">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+      <div class="win-divider"></div>
+      <button id="btnMinimize" class="win-btn" title="Küçült">
+        <svg width="12" height="12" viewBox="0 0 12 12"><rect y="5.5" width="12" height="1.2" fill="currentColor"/></svg>
+      </button>
+      <button id="btnMaximize" class="win-btn" title="Büyüt">
+        <svg width="11" height="11" viewBox="0 0 12 12"><rect x="1" y="1" width="10" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      </button>
+      <button id="btnClose" class="win-btn win-close" title="Kapat">
+        <svg width="11" height="11" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.4"><path d="M2 2l8 8M10 2l-8 8"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">KÜTÜPHANE</div>
+        <nav id="categoryNav" class="nav-list"></nav>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">HIZLI İŞLEMLER</div>
+        <button id="btnAddItem" class="action-pill primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+          <span>Yeni Ekle</span>
+        </button>
+        <div class="sidebar-action-grid">
+          <button id="btnScanSteam" class="action-tile" title="Steam, Xbox, Epic, Riot Oyunları">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="6" width="20" height="12" rx="4"/>
+              <path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/>
+            </svg>
+            <span>Oyunlar</span>
+          </button>
+          <button id="btnScanApps" class="action-tile" title="Tüm PC Uygulamalarını Tara">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            </svg>
+            <span>Tüm PC</span>
+          </button>
+          <button id="btnScanFolder" class="action-tile" title="Özel Klasör Tara">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span>Klasör</span>
+          </button>
+          <button id="btnFetchCovers" class="action-tile" title="Eksik Kapak Görsellerini Bul">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            <span>Kapaklar</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label-row">
+          <span class="sidebar-label">CİHAZLAR & PİL</span>
+          <button id="btnSidebarSys" class="sidebar-mini-link" title="Sistem Panelini Aç">Tümü</button>
+        </div>
+        <div id="sidebarDevices" class="sidebar-devices">
+          <div class="sidebar-dev-empty">Cihazlar taranıyor...</div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="stat-mini">
+          <span class="stat-mini-label">Toplam Öğe</span>
+          <span id="statTotal" class="stat-mini-val">0</span>
+        </div>
+        <div class="stat-mini">
+          <span class="stat-mini-label">Kısayol</span>
+          <span class="stat-mini-val mono">Alt+Space</span>
+        </div>
+      </div>
+      <div class="brand-credit">Made by <span>AsbackDEV</span></div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-stage">
+      <!-- Cinematic Hero Banner with Video / Ambient Motion Canvas -->
+      <section class="hero-stage" id="heroStage">
+        <canvas id="ambientCanvas" class="ambient-canvas"></canvas>
+        <img id="heroImage" class="hero-media hidden" alt="" />
+        <video id="heroVideo" class="hero-media hidden" autoplay loop muted playsinline></video>
+        <div class="hero-scrim"></div>
+
+        <div class="hero-content">
+          <div class="hero-meta-row">
+            <span id="heroBadge" class="hero-badge">KINETIX LAUNCHER</span>
+            <span id="heroStats" class="hero-stats"></span>
+          </div>
+          <h1 id="heroTitle" class="hero-title">Tüm oyunların ve uygulamaların tek merkezde.</h1>
+          <p id="heroSubtitle" class="hero-subtitle">
+            Steam oyunlarını ve Windows uygulamalarını tek tıkla tara, kartlara kendi MP4 videolarını ekle ve anında başlat.
+          </p>
+          <div class="hero-actions" id="heroActions">
+            <button id="btnHeroLaunch" class="btn-launch hidden">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 4l15 8-15 8V4z"/>
+              </svg>
+              <span>Başlat</span>
+            </button>
+            <button id="btnHeroEdit" class="btn-secondary hidden">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 20h9"/>
+                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+              </svg>
+              <span>Video / Düzenle</span>
+            </button>
+            <button id="btnHeroFavorite" class="btn-icon-outline hidden" title="Favorilere Ekle">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            </button>
+            <button id="btnToggleMute" class="btn-icon-outline hidden" title="Sesi Aç / Kapat">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <line x1="23" y1="9" x2="17" y2="15"/>
+                <line x1="17" y1="9" x2="23" y2="15"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Toolbar above grid -->
+      <div class="grid-toolbar">
+        <div class="grid-toolbar-left">
+          <h2 id="sectionHeading" class="section-heading">Tümü</h2>
+          <span id="sectionCount" class="section-count">0 öğe</span>
+        </div>
+        <div class="grid-toolbar-right">
+          <select id="sortSelect" class="select-control" title="Sırala">
+            <option value="recent">Son Açılanlar</option>
+            <option value="popular">En Çok Kullanılan</option>
+            <option value="name">A → Z</option>
+          </select>
+          <div class="segmented" role="group" aria-label="Kart Boyutu">
+            <button class="seg-btn" data-size="compact" title="Kompakt">S</button>
+            <button class="seg-btn active" data-size="medium" title="Orta">M</button>
+            <button class="seg-btn" data-size="large" title="Geniş">L</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <section id="cardsGrid" class="cards-grid size-medium"></section>
+
+      <!-- Clips Gallery View -->
+      <section id="clipsView" class="clips-view hidden">
+        <div class="clips-toolbar">
+          <span id="clipsSummary" class="section-count">0 klip bulundu</span>
+          <div class="clips-toolbar-actions">
+            <button id="btnAddClipsFolder" class="btn-secondary">Klasör Ekle</button>
+            <button id="btnRefreshClips" class="btn-secondary">Yenile</button>
+          </div>
+        </div>
+        <div id="clipsGrid" class="clips-grid"></div>
+      </section>
+
+      <!-- Empty State -->
+      <section id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="2" y="6" width="20" height="12" rx="4"/>
+            <path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/>
+          </svg>
+        </div>
+        <h3>Henüz öğe yok</h3>
+        <p>Bilgisayarındaki Steam oyunlarını veya Windows uygulamalarını otomatik tara, ya da kendi uygulamalarını manuel ekle.</p>
+        <div class="empty-actions">
+          <button id="emptyScanSteam" class="btn-launch">Steam Oyunlarını Tara</button>
+          <button id="emptyScanApps" class="btn-secondary">Windows Uygulamalarını Tara</button>
+          <button id="emptyAddManual" class="btn-secondary">Manuel Ekle</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add / Edit Item Modal -->
+  <div id="itemModalBackdrop" class="modal-backdrop hidden">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">Yeni Uygulama / Oyun Ekle</h3>
+        <button id="btnCloseModal" class="icon-btn" aria-label="Kapat">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <form id="itemForm" class="modal-body">
+        <input type="hidden" id="editItemId" />
+
+        <div class="form-row">
+          <label for="inputTarget">Uygulama Dosyası (.exe / .lnk) veya URL / Steam Linki</label>
+          <div class="input-with-btn">
+            <input id="inputTarget" type="text" placeholder="C:\Oyunlar\game.exe veya steam://rungameid/..." required />
+            <button type="button" id="btnPickApp" class="btn-secondary">Gözat</button>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="inputName">Görünen Ad</label>
+            <input id="inputName" type="text" placeholder="Örn: Cyberpunk 2077" required />
+          </div>
+          <div class="form-row">
+            <label for="inputCategory">Kategori</label>
+            <select id="inputCategory">
+              <option value="Oyunlar">Oyunlar</option>
+              <option value="Uygulamalar">Uygulamalar</option>
+              <option value="Geliştirme">Geliştirme</option>
+              <option value="Araçlar">Araçlar</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="inputVideo">Önizleme / Arka Plan Videosu (MP4 / WebM veya Fragman URL)</label>
+          <div class="input-with-btn">
+            <input id="inputVideo" type="text" placeholder="Kartın üzerine gelince oynayacak video..." />
+            <button type="button" id="btnFetchTrailer" class="btn-secondary">Fragman Çek</button>
+            <button type="button" id="btnPickVideo" class="btn-secondary">Dosya</button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="inputCover">Kapak Görseli (Dosya yolu veya URL — İsteğe bağlı)</label>
+          <div class="input-with-btn">
+            <input id="inputCover" type="text" placeholder="PNG / JPG / WEBP dosya yolu veya https://..." />
+            <button type="button" id="btnSearchWebCover" class="btn-secondary">İnternetten Bul</button>
+            <button type="button" id="btnPickCover" class="btn-secondary">Dosya</button>
+          </div>
+          <div id="coverSuggestions" class="cover-suggestions hidden"></div>
+        </div>
+
+        <div class="modal-footer">
+          <div class="modal-footer-left">
+            <button type="button" id="btnDeleteItem" class="btn-danger hidden">Listeden Sil</button>
+            <button type="button" id="btnUninstallItem" class="btn-danger-outline hidden">PC'den Kaldır</button>
+          </div>
+          <div class="modal-footer-right">
+            <button type="button" id="btnCancelModal" class="btn-secondary">İptal</button>
+            <button type="submit" class="btn-launch">Kaydet</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModalBackdrop" class="modal-backdrop hidden">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-header">
+        <h3 id="settingsTitle">Görünüm & Video Ayarları</h3>
+        <button id="btnCloseSettings" class="icon-btn" aria-label="Kapat">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <label for="inputHeroVideo">Genel Arka Plan Videosu (Hero Banner)</label>
+          <div class="input-with-btn">
+            <input id="inputHeroVideo" type="text" placeholder="Varsayılan hareketli arka plan (veya MP4 seç)" />
+            <button type="button" id="btnPickHeroVideo" class="btn-secondary">Video Seç</button>
+            <button type="button" id="btnClearHeroVideo" class="btn-secondary">Temizle</button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label>Tema Vurgu Rengi</label>
+          <div id="accentSwatches" class="accent-swatches">
+            <button type="button" class="swatch-btn" data-accent="#2563EB" style="--sw:#2563EB" title="Kobalt Mavi"></button>
+            <button type="button" class="swatch-btn" data-accent="#10B981" style="--sw:#10B981" title="Zümrüt"></button>
+            <button type="button" class="swatch-btn" data-accent="#E11D48" style="--sw:#E11D48" title="Kızıl"></button>
+            <button type="button" class="swatch-btn" data-accent="#D97706" style="--sw:#D97706" title="Kehribar"></button>
+            <button type="button" class="swatch-btn" data-accent="#0891B2" style="--sw:#0891B2" title="Camgöbeği"></button>
+            <button type="button" class="swatch-btn" data-accent="#A1A1AA" style="--sw:#A1A1AA" title="Gümüş"></button>
+          </div>
+        </div>
+
+        <label class="toggle-row">
+          <div>
+            <div class="toggle-title">Kart Üzerinde Video Önizleme</div>
+            <div class="toggle-desc">Video eklenen kartların üzerine gelince otomatik oynat</div>
+          </div>
+          <input type="checkbox" id="chkHoverVideo" checked />
+        </label>
+
+        <label class="toggle-row">
+          <div>
+            <div class="toggle-title">Oyun Açınca Otomatik Oyun Modu</div>
+            <div class="toggle-desc">Bir oyun başlatıldığında Yüksek Performans + RAM/DNS optimizasyonu uygula</div>
+          </div>
+          <input type="checkbox" id="chkAutoGameMode" />
+        </label>
+
+        <label class="toggle-row">
+          <div>
+            <div class="toggle-title">Uygulama Açılınca Küçült</div>
+            <div class="toggle-desc">Bir oyun veya uygulama başlatıldığında Kinetix'i simge durumuna al</div>
+          </div>
+          <input type="checkbox" id="chkMinimizeOnLaunch" />
+        </label>
+
+        <label class="toggle-row">
+          <div>
+            <div class="toggle-title">Kapatınca Sistem Tepsisine Al</div>
+            <div class="toggle-desc">Arka planda hafifçe bekle ve Alt+Space ile anında aç</div>
+          </div>
+          <input type="checkbox" id="chkMinimizeToTray" />
+        </label>
+
+        <div class="form-row">
+          <label for="inputGeminiKey">Gemini AI API Anahtarı (İsteğe bağlı — Gelişmiş AI Sohbet)</label>
+          <input id="inputGeminiKey" type="password" placeholder="AIza... (Boş bırakılırsa dahili akıllı asistan çalışır)" />
+        </div>
+
+        <label class="toggle-row">
+          <div>
+            <div class="toggle-title">Windows ile Başlat</div>
+            <div class="toggle-desc">Bilgisayar açıldığında Kinetix otomatik başlasın</div>
+          </div>
+          <input type="checkbox" id="chkOpenAtLogin" />
+        </label>
+
+        <div class="modal-footer">
+          <div></div>
+          <div class="modal-footer-right">
+            <button type="button" id="btnSaveSettings" class="btn-launch">Uygula</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- System & Devices Slide-Over Panel -->
+  <div id="systemDrawerBackdrop" class="drawer-backdrop hidden">
+    <aside class="system-drawer" role="dialog" aria-modal="true" aria-labelledby="sysDrawerTitle">
+      <div class="drawer-header">
+        <div>
+          <h3 id="sysDrawerTitle">Sistem & Cihaz Kontrolü</h3>
+          <p class="drawer-sub">Canlı donanım, pil ve Windows kontrolleri</p>
+        </div>
+        <div class="drawer-header-actions">
+          <button id="btnRefreshDevices" class="icon-btn" title="Cihazları Yenile">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+              <polyline points="21 3 21 9 15 9"/>
+            </svg>
+          </button>
+          <button id="btnCloseSystemDrawer" class="icon-btn" title="Kapat">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="drawer-tabs" role="tablist">
+        <button class="drawer-tab active" data-drawer-tab="general">Genel & Cihazlar</button>
+        <button class="drawer-tab" data-drawer-tab="boost">Ping & Boost</button>
+        <button class="drawer-tab" data-drawer-tab="storage">Depolama</button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="drawer-pane" data-drawer-pane="general">
+        <!-- Connected Devices & Batteries -->
+        <section class="sys-section">
+          <div class="sys-section-head">
+            <span>BAĞLI CİHAZLAR & ŞARJ</span>
+            <button id="btnOpenBluetooth" class="text-link">Bluetooth Ayarları</button>
+          </div>
+          <div id="devicesList" class="devices-list">
+            <div class="sys-skeleton">Cihaz pilleri okunuyor...</div>
+          </div>
+        </section>
+
+        <!-- Master Volume Control -->
+        <section class="sys-section">
+          <div class="sys-section-head">
+            <span>SİSTEM SESİ</span>
+            <span id="volumeLabel" class="mono">--%</span>
+          </div>
+          <div class="volume-control-card">
+            <button id="btnSysMute" class="icon-btn" title="Sesi Kapat / Aç">
+              <svg id="sysMuteIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+              </svg>
+            </button>
+            <input id="sysVolumeSlider" type="range" min="0" max="100" value="50" class="volume-slider" />
+          </div>
+        </section>
+
+        <!-- Live Hardware Telemetry -->
+        <section class="sys-section">
+          <div class="sys-section-head">
+            <span>DONANIM TELEMETRİSİ</span>
+            <span id="uptimeLabel" class="mono">--</span>
+          </div>
+          <div class="telemetry-grid">
+            <div class="tele-card">
+              <div class="tele-top">
+                <span class="tele-label">CPU</span>
+                <span id="teleCpuVal" class="tele-val mono">--%</span>
+              </div>
+              <div class="meter-track"><div id="teleCpuBar" class="meter-fill"></div></div>
+              <div id="teleCpuMeta" class="tele-meta">Yükleniyor...</div>
+            </div>
+
+            <div class="tele-card">
+              <div class="tele-top">
+                <span class="tele-label">RAM</span>
+                <span id="teleRamVal" class="tele-val mono">--%</span>
+              </div>
+              <div class="meter-track"><div id="teleRamBar" class="meter-fill"></div></div>
+              <div id="teleRamMeta" class="tele-meta">-- / -- GB</div>
+            </div>
+
+            <div class="tele-card" id="teleGpuCard">
+              <div class="tele-top">
+                <span class="tele-label">GPU</span>
+                <span id="teleGpuVal" class="tele-val mono">--%</span>
+              </div>
+              <div class="meter-track"><div id="teleGpuBar" class="meter-fill"></div></div>
+              <div id="teleGpuMeta" class="tele-meta">Algılanıyor...</div>
+            </div>
+
+            <div class="tele-card">
+              <div class="tele-top">
+                <span class="tele-label">DİSK (C:)</span>
+                <span id="teleDiskVal" class="tele-val mono">--%</span>
+              </div>
+              <div class="meter-track"><div id="teleDiskBar" class="meter-fill"></div></div>
+              <div id="teleDiskMeta" class="tele-meta">-- GB boş</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Windows Power Plans -->
+        <section class="sys-section">
+          <div class="sys-section-head">
+            <span>GÜÇ PLANI</span>
+          </div>
+          <div id="powerPlansList" class="power-plans-grid">
+            <div class="sys-skeleton">Güç planları yükleniyor...</div>
+          </div>
+        </section>
+
+        <!-- Quick System Actions -->
+        <section class="sys-section">
+          <div class="sys-section-head">
+            <span>HIZLI KONTROLLER</span>
+          </div>
+          <div class="quick-sys-grid">
+            <button class="quick-sys-btn" data-sys-action="taskmgr">Görev Yöneticisi</button>
+            <button class="quick-sys-btn" data-sys-action="sound">Ses Ayarları</button>
+            <button class="quick-sys-btn" data-sys-action="lock">Ekranı Kilitle</button>
+            <button class="quick-sys-btn" data-sys-action="sleep">Uyku Modu</button>
+          </div>
+        </section>
+        </div>
+
+        <div class="drawer-pane hidden" data-drawer-pane="boost">
+        <!-- Game Mode & Performance Optimization -->
+        <section class="sys-section">
+          <div class="sys-section-head">
+            <span>OYUN MODU & PERFORMANS</span>
+          </div>
+          <button id="btnGameModeBoost" class="btn-launch boost-full-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+            <span>Oyun Modunu Aktifleştir (Tek Tık Boost)</span>
+          </button>
+          <div class="opt-tools-row">
+            <button id="btnFlushDns" class="quick-sys-btn">DNS Temizle</button>
+            <button id="btnTrimRam" class="quick-sys-btn">RAM Optimize</button>
+            <button id="btnCleanTemp" class="quick-sys-btn">Temp Temizle</button>
+          </div>
+        </section>
+
+        <!-- Live Ping Monitor & Gaming DNS -->
+        <section class="sys-section">
+          <div class="sys-section-head">
+            <span>CANLI PİNG & AĞ OPTİMİZASYONU</span>
+            <button id="btnRefreshPing" class="text-link">Ping Ölç</button>
+          </div>
+          <div id="pingGrid" class="ping-grid">
+            <div class="sys-skeleton" style="grid-column:1/-1">Ping ölçülüyor...</div>
+          </div>
+          <div class="dns-row">
+            <button class="dns-btn" data-dns="cloudflare">1.1.1.1 Cloudflare</button>
+            <button class="dns-btn" data-dns="google">8.8.8.8 Google</button>
+            <button class="dns-btn" data-dns="auto">Otomatik DNS</button>
+          </div>
+        </section>
+
+        <!-- Heavy Background Processes -->
+        <section class="sys-section">
+          <div class="sys-section-head">
+            <span>AĞIR ARKA PLAN UYGULAMALARI</span>
+            <button id="btnRefreshProcs" class="text-link">Yenile</button>
+          </div>
+          <div id="heavyProcsList" class="procs-list">
+            <div class="sys-skeleton">İşlemler taranıyor...</div>
+          </div>
+        </section>
+        </div>
+
+        <div class="drawer-pane hidden" data-drawer-pane="storage">
+        <!-- Storage Optimization -->
+        <section class="sys-section">
+          <div class="sys-section-head">
+            <span>DEPOLAMA OPTİMİZASYONU</span>
+            <button id="btnAnalyzeStorage" class="text-link">Tekrar Analiz Et</button>
+          </div>
+          <div class="storage-summary-card">
+            <div>
+              <div class="storage-big-label">Temizlenebilir Alan</div>
+              <div id="storageTotalVal" class="storage-big-val mono">-- MB</div>
+            </div>
+            <button id="btnRunStorageClean" class="btn-launch">Depolamayı Temizle</button>
+          </div>
+          <div class="storage-list">
+            <div class="storage-row">
+              <span>Eski Oyun Önbellekleri (FiveM / Riot / Epic / Steam)</span>
+              <span id="storGameCacheVal" class="mono">-- MB</span>
+            </div>
+            <div class="storage-row">
+              <span>Kalıntı Oyun Klasörleri (Silinmiş Steam Oyunları)</span>
+              <span id="storOrphanVal" class="mono">-- MB</span>
+            </div>
+            <div class="storage-row">
+              <span>Windows Geçici Dosyalar (%TEMP%)</span>
+              <span id="storTempVal" class="mono">-- MB</span>
+            </div>
+            <div class="storage-row">
+              <span>GPU Shader Önbelleği (NVIDIA / DX)</span>
+              <span id="storShaderVal" class="mono">-- MB</span>
+            </div>
+            <div class="storage-row">
+              <span>Çökme Dökümleri (Crash Dumps)</span>
+              <span id="storCrashVal" class="mono">-- MB</span>
+            </div>
+            <div class="storage-row">
+              <span>Geri Dönüşüm Kutusu</span>
+              <span id="storRecycleVal" class="mono">-- MB</span>
+            </div>
+          </div>
+        </section>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Kinetix AI Assistant Slide-Over -->
+  <div id="aiDrawerBackdrop" class="drawer-backdrop hidden">
+    <aside class="system-drawer ai-drawer" role="dialog" aria-modal="true" aria-labelledby="aiDrawerTitle">
+      <div class="drawer-header">
+        <div>
+          <h3 id="aiDrawerTitle">Kinetix AI Asistan</h3>
+          <p class="drawer-sub">AsbackDEV Akıllı Oyun & Sistem Komutları</p>
+        </div>
+        <button id="btnCloseAiDrawer" class="icon-btn" title="Kapat">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="aiMessages" class="ai-messages">
+        <div class="ai-msg bot">
+          Merhaba! Ben <strong>Kinetix AI</strong>. Oyun başlatabilir, sistemini hızlandırabilir, eski oyun dosyalarını temizleyebilir veya cihaz şarjlarını kontrol edebilirim.
+        </div>
+      </div>
+      <div class="ai-chips">
+        <button class="ai-chip" data-ai-prompt="Ne oynasam?">Ne oynasam?</button>
+        <button class="ai-chip" data-ai-prompt="Oyun modunu aç">Oyun Modu</button>
+        <button class="ai-chip" data-ai-prompt="Eski oyun dosyalarını temizle">Oyun Dosyalarını Temizle</button>
+        <button class="ai-chip" data-ai-prompt="Şarjım kaç?">Şarj Durumu</button>
+        <button class="ai-chip" data-ai-prompt="Ping ölç">Ping Ölç</button>
+      </div>
+      <form id="aiForm" class="ai-input-bar">
+        <input id="aiInput" type="text" placeholder="Örn: FiveM aç, Ping ölç, Eski dosyaları temizle..." autocomplete="off" />
+        <button type="submit" class="btn-launch">Gönder</button>
+      </form>
+    </aside>
+  </div>
+
+  <!-- Clip Video Lightbox Modal -->
+  <div id="clipPlayerBackdrop" class="modal-backdrop hidden">
+    <div class="modal clip-modal">
+      <div class="modal-header">
+        <h3 id="clipPlayerTitle">Klip</h3>
+        <button id="btnCloseClipPlayer" class="icon-btn" aria-label="Kapat">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="clip-player-wrap">
+        <video id="clipPlayerVideo" controls autoplay playsinline></video>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

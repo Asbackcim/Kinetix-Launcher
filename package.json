@@ -1,0 +1,15 @@
+{
+  "name": "kinetix-launcher",
+  "productName": "Kinetix",
+  "version": "1.1.0",
+  "author": "AsbackDEV",
+  "description": "Kinetix — AsbackDEV Modern Oyun & Uygulama Başlatıcısı",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^35.0.0"
+  }
+}
