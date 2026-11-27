@@ -1,0 +1,53 @@
+name: Build & Release Kinetix Setup
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build Windows Setup (.exe)
+        run: npm run build
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "Kinetix ${{ github.ref_name }} — AsbackDEV"
+          body: |
+            ## Kinetix ${{ github.ref_name }} — AsbackDEV
+
+            Windows için modern, video destekli, AI asistanlı oyun & uygulama başlatıcısı.
+
+            ### Öne Çıkan Özellikler
+            - **Otomatik Oyun & Uygulama Tarama:** Steam, Xbox Game Pass, Epic Games, Riot Games, FiveM, Masaüstü ve tüm Windows uygulamaları
+            - **Video Arka Plan & Kapak Görseli:** Kart üzerinde video önizleme, internetten otomatik kapak bulma ve Steam fragman çekme
+            - **Sistem & Cihaz Kontrol Merkezi:** Kablosuz fare/kulaklık/laptop şarj takibi, canlı CPU/RAM/GPU/Disk telemetrisi, ses & güç planı kontrolü
+            - **Ping & Depolama Optimizasyonu:** Tek tık Oyun Modu (Boost), canlı ping monitörü, Gaming DNS, eski oyun önbellekleri ve kalıntı temizleyici
+            - **Kinetix AI Asistan & Oyun Klipleri Galerisi:** Akıllı Türkçe komutlarla oyun başlatma, sistem kontrolü ve klip oynatıcı
+
+            ### Kurulum
+            Aşağıdaki **`Kinetix-Setup-1.1.0.exe`** dosyasını indirip çalıştırmanız yeterlidir.
+          files: |
+            dist/Kinetix-Setup-*.exe

@@ -6,10 +6,56 @@
   "description": "Kinetix — AsbackDEV Modern Oyun & Uygulama Başlatıcısı",
   "main": "main.js",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "build": "electron-builder --win nsis"
   },
   "dependencies": {},
   "devDependencies": {
-    "electron": "^35.0.0"
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.asbackdev.kinetix",
+    "productName": "Kinetix",
+    "copyright": "Copyright © AsbackDEV",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "storage.js",
+      "scanner.js",
+      "systemMonitor.js",
+      "artworkFetcher.js",
+      "optimizer.js",
+      "aiAssistant.js",
+      "renderer/**/*",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "publisherName": "AsbackDEV",
+      "artifactName": "Kinetix-Setup-${version}.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Kinetix",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "uninstallDisplayName": "Kinetix — AsbackDEV"
+    }
   }
 }
