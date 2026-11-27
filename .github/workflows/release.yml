@@ -36,18 +36,21 @@ jobs:
         with:
           name: "Kinetix ${{ github.ref_name }} — AsbackDEV"
           body: |
-            ## Kinetix ${{ github.ref_name }} — AsbackDEV
+            ## 🚀 Kinetix ${{ github.ref_name }} — AsbackDEV
 
-            Windows için modern, video destekli, AI asistanlı oyun & uygulama başlatıcısı.
+            Windows için modern, video arka planlı, yapay zeka asistanlı oyun & uygulama başlatıcısı ve sistem kontrol merkezi.
 
-            ### Öne Çıkan Özellikler
-            - **Otomatik Oyun & Uygulama Tarama:** Steam, Xbox Game Pass, Epic Games, Riot Games, FiveM, Masaüstü ve tüm Windows uygulamaları
-            - **Video Arka Plan & Kapak Görseli:** Kart üzerinde video önizleme, internetten otomatik kapak bulma ve Steam fragman çekme
-            - **Sistem & Cihaz Kontrol Merkezi:** Kablosuz fare/kulaklık/laptop şarj takibi, canlı CPU/RAM/GPU/Disk telemetrisi, ses & güç planı kontrolü
-            - **Ping & Depolama Optimizasyonu:** Tek tık Oyun Modu (Boost), canlı ping monitörü, Gaming DNS, eski oyun önbellekleri ve kalıntı temizleyici
-            - **Kinetix AI Asistan & Oyun Klipleri Galerisi:** Akıllı Türkçe komutlarla oyun başlatma, sistem kontrolü ve klip oynatıcı
+            ### ✨ Bu Sürümde Neler Var?
+            - **🎮 Tam Kapsamlı Otomatik Tarama:** Steam, Xbox Game Pass (`XboxGames`), Epic Games, Riot Games (VALORANT / LoL), **FiveM**, Microsoft Store / UWP, Masaüstü klasörleri ve Windows Kayıt Defteri'ndeki tüm kurulu uygulamalar.
+            - **🎬 Video Önizleme & Otomatik Kapak Görselleri:** Kart üzerinde hareketli video oynatma, internetten otomatik kapak bulma, Steam fragman çekme ve **Oyun Klipleri Galerisi**.
+            - **🔋 Canlı Cihaz Şarjı & Donanım Telemetrisi:** Bluetooth fare, kulaklık ve laptop şarj yüzdeleri; canlı CPU, RAM, NVIDIA GPU (°C / VRAM) ve Disk takibi, ses & güç planı kontrolü.
+            - **⚡ Ping, Performans & Depolama Optimizasyonu:** Tek tık **Oyun Modu (Boost)**, canlı ping monitörü, Gaming DNS, ağır arka plan uygulaması kapatıcı ve **eski oyun dosyaları / FiveM-Riot-Steam cache temizleyici**.
+            - **🤖 Kinetix AI Asistanı:** Doğal Türkçe komutlarla oyun başlatma, sistem analizi, oyun önerisi ve tek tık temizlik (isteğe bağlı Gemini API desteği).
+            - **🎨 Kişiselleştirme:** 6 farklı vurgu rengi, Sistem Tepsisi (Tray), Windows ile başlatma ve oyun süresi takibi.
 
-            ### Kurulum
-            Aşağıdaki **`Kinetix-Setup-1.1.0.exe`** dosyasını indirip çalıştırmanız yeterlidir.
+            ### 📦 Kurulum
+            1. Aşağıdaki **`Kinetix-Setup-1.1.0.exe`** dosyasını indirin.
+            2. Kurulum sihirbazını çalıştırıp kurulumu tamamlayın (Masaüstü kısayolu otomatik eklenir).
+            3. Her yerden anında erişmek için `Alt + Space` kısayolunu kullanabilirsiniz.
           files: |
             dist/Kinetix-Setup-*.exe
